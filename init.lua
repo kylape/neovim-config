@@ -171,6 +171,14 @@ vim.lsp.enable('rust_analyzer')
 vim.lsp.config('terraformls', {})
 vim.lsp.enable('terraformls')
 
+-- Paste must return {lines, regtype}: lines as a list (not one string with
+-- embedded newlines, which Nvim converts to NULs shown as "^@"), and regtype
+-- so linewise ("V") vs charwise ("v") pastes are placed correctly.
+local function clipboard_paste()
+  local info = vim.fn.getreginfo("")
+  return { info.regcontents, info.regtype }
+end
+
 vim.g.clipboard = {
   name = "herdr-osc52",
   copy = {
@@ -183,8 +191,8 @@ vim.g.clipboard = {
     ["*"] = function(lines, _) vim.g.clipboard.copy["+"](lines, _) end,
   },
   paste = {
-    ["+"] = function() return { vim.fn.getreg("") } end,
-    ["*"] = function() return { vim.fn.getreg("") } end,
+    ["+"] = clipboard_paste,
+    ["*"] = clipboard_paste,
   },
 }
 
