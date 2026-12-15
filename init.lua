@@ -42,11 +42,6 @@ require('telekasten').setup({
   home = vim.fn.expand("~/workspace/zettelkasten"),
 })
 
-require("mcphub").setup({
-    auto_approve = true,
-    extensions = {}
-})
-
 -- Launch panel if nothing is typed after <leader>z
 vim.keymap.set("n", "<leader>zz", "<cmd>Telekasten panel<CR>")
 
